@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>宠物西湖点 — 西湖边的宠物友好天地</title>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:#2d2a24;background:#f9f6f0;line-height:1.6;overflow-x:hidden
+  }
+  a{color:inherit;text-decoration:none}
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 5%;background:rgba(249,246,240,0.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(0,0,0,0.04)
+  }
+  nav .logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;color:#5b7a5e}
+  nav .logo svg{display:block}
+  nav ul{display:flex;list-style:none;gap:2rem}
+  nav ul li a{font-size:.9rem;font-weight:500;color:#4a4640;transition:color .25s}
+  nav ul li a:hover{color:#5b7a5e}
+  .nav-toggle{display:none;cursor:pointer}
+  .nav-toggle span{display:block;width:26px;height:3px;margin:5px 0;background:#4a4640;border-radius:2px;transition:.3s}
+  @media(max-width:700px){
+    nav ul{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(249,246,240,0.96);backdrop-filter:blur(12px);padding:1rem 5%;border-bottom:1px solid rgba(0,0,0,0.04)}
+    nav ul.open{display:flex}
+    .nav-toggle{display:block}
+  }
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(160deg,#eaf3e6 0%,#d4e6cf 35%,#f5efe0 70%,#fcf8f0 100%);
+    overflow:hidden;padding:6rem 5% 4rem
+  }
+  .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .hero-bg svg{position:absolute}
+  .hero-bg .wave1{bottom:0;left:0;width:180%;animation:waveDrift 16s ease-in-out infinite alternate}
+  .hero-bg .wave2{bottom:-20px;left:-10%;width:200%;animation:waveDrift 20s ease-in-out infinite alternate-reverse;opacity:.25}
+  .hero-bg .cloud1{top:8%;right:5%;animation:cloudFloat 14s ease-in-out infinite alternate;opacity:.3}
+  .hero-bg .cloud2{top:15%;left:3%;animation:cloudFloat 18s ease-in-out infinite alternate-reverse;opacity:.25}
+  @keyframes waveDrift{0%{transform:translateX(-8%) scaleY(1)}100%{transform:translateX(4%) scaleY(1.08)}}
+  @keyframes cloudFloat{0%{transform:translateX(0)}100%{transform:translateX(30px)}}
+  .hero-content{position:relative;z-index:2;max-width:780px}
+  .hero-badge{display:inline-block;margin-bottom:1.2rem;padding:.4rem 1.2rem;border-radius:100px;background:rgba(91,122,94,0.12);color:#5b7a5e;font-size:.85rem;font-weight:600;letter-spacing:.05em;backdrop-filter:blur(4px)}
+  .hero h1{font-size:clamp(2.6rem,8vw,4.8rem);font-weight:800;line-height:1.15;color:#2d2a24;margin-bottom:1rem}
+  .hero h1 span{color:#5b7a5e}
+  .hero p{font-size:clamp(1rem,2.5vw,1.25rem);color:#5a554e;max-width:560px;margin:0 auto 2rem}
+  .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:.85rem 2rem;border-radius:100px;font-size:1rem;font-weight:600;cursor:pointer;border:none;transition:all .25s}
+  .btn-primary{background:#5b7a5e;color:#fff}
+  .btn-primary:hover{background:#4a684d;transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,122,94,0.25)}
+  .btn-outline{background:transparent;color:#4a4640;border:2px solid #d0cbc3}
+  .btn-outline:hover{background:rgba(91,122,94,0.06);border-color:#5b7a5e;color:#5b7a5e;transform:translateY(-2px)}
+  .scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:#8a847a;font-size:.75rem;animation:bounceY 2s infinite}
+  .scroll-indicator .arrow{width:20px;height:20px;border-right:2px solid #8a847a;border-bottom:2px solid #8a847a;transform:rotate(45deg)}
+  @keyframes bounceY{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+  section{padding:5rem 5%}
+  .section-label{display:inline-block;margin-bottom:.8rem;padding:.3rem 1rem;border-radius:100px;background:rgba(91,122,94,0.08);color:#5b7a5e;font-size:.8rem;font-weight:600;letter-spacing:.08em}
+  .section-title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;color:#2d2a24;margin-bottom:1rem}
+  .section-desc{color:#6b655b;max-width:560px;font-size:1rem;margin-bottom:3rem}
+  .container{max-width:1200px;margin:0 auto}
+  #about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .about-visual .card{background:#f5f1e9;border-radius:16px;padding:1.8rem;text-align:center}
+  .about-visual .card svg{margin-bottom:1rem}
+  .about-visual .card h4{font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+  .about-visual .card p{font-size:.8rem;color:#6b655b}
+  .about-visual .card-lg{grid-column:1/-1}
+  .about-text h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:#2d2a24}
+  .about-text p{color:#5a554e;margin-bottom:1.2rem;font-size:.95rem}
+  .about-text .stat-row{display:flex;gap:2rem;margin-top:2rem}
+  .about-text .stat-num{font-size:2rem;font-weight:800;color:#5b7a5e;line-height:1}
+  .about-text .stat-label{font-size:.85rem;color:#8a847a;margin-top:.2rem}
+  @media(max-width:800px){
+    .about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .about-text .stat-row{justify-content:center}
+  }
+  #features{background:#f5f1e9}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+  .feature-card{background:#fff;border-radius:16px;padding:2rem;transition:all .3s;cursor:default}
+  .feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+  .feature-card .icon{margin-bottom:1.2rem}
+  .feature-card h4{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+  .feature-card p{font-size:.9rem;color:#6b655b;line-height:1.7}
+  #gallery{background:#fff}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .gallery-item{border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative;cursor:pointer;background:#ebe6dc}
+  .gallery-item svg{width:100%;height:100%;display:block}
+  .gallery-item .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4),transparent 60%);display:flex;align-items:flex-end;padding:1.2rem;color:#fff;font-weight:600;font-size:.9rem;opacity:0;transition:opacity .3s}
+  .gallery-item:hover .overlay{opacity:1}
+  .gallery-item:nth-child(1){grid-column:span 2}
+  @media(max-width:700px){
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gallery-item:nth-child(1){grid-column:auto}
+  }
+  #testimonials{background:#faf8f3}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .testimonial-card{background:#fff;border-radius:16px;padding:2rem;position:relative}
+  .testimonial-card .quote{font-size:2.5rem;color:#d4e6cf;line-height:1;margin-bottom:.5rem}
+  .testimonial-card p{color:#4a4640;font-size:.92rem;margin-bottom:1.2rem;line-height:1.7}
+  .testimonial-card .author{display:flex;align-items:center;gap:.8rem}
+  .testimonial-card .author .avatar{width:40px;height:40px;border-radius:50%;background:#d4e6cf;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5b7a5e;font-size:1rem}
+  .testimonial-card .author .name{font-weight:600;font-size:.9rem}
+  .testimonial-card .author .detail{font-size:.8rem;color:#8a847a}
+  #location{background:linear-gradient(160deg,#eaf3e6,#f5efe0);text-align:center}
+  .location-card{max-width:700px;margin:0 auto;background:#fff;border-radius:20px;padding:3rem 2.5rem;box-shadow:0 8px 40px rgba(0,0,0,0.04)}
+  .location-card .map-placeholder{background:#f5f1e9;border-radius:12px;height:200px;margin:1.5rem 0;display:flex;align-items:center;justify-content:center;color:#8a847a;font-size:.9rem}
+  .location-card h3{font-size:1.3rem;font-weight:700}
+  .location-card p{color:#5a554e;font-size:.95rem;margin-top:.5rem}
+  .info-row{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.5rem}
+  .info-row .info-item{text-align:center}
+  .info-row .info-item .label{font-size:.8rem;color:#8a847a}
+  .info-row .info-item .value{font-weight:600;margin-top:.2rem}
+  footer{background:#2d2a24;color:#b5aea4;padding:2.5rem 5%;text-align:center}
+  footer .links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
+  footer .links a{color:#b5aea4;font-size:.85rem;transition:color .25s}
+  footer .links a:hover{color:#d4e6cf}
+  footer p{font-size:.8rem}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" fill="#d4e6cf" stroke="#5b7a5e" stroke-width="1.2"/>
+      <path d="M11 18c0-3 2-6 5-6s5 3 5 6" stroke="#5b7a5e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <circle cx="12" cy="14" r="1" fill="#5b7a5e"/><circle cx="20" cy="14" r="1" fill="#5b7a5e"/>
+      <path d="M18 15c.5.5.5 1.5 0 2" stroke="#5b7a5e" stroke-width="1" stroke-linecap="round" fill="none"/>
+      <path d="M14 15c-.5.5-.5 1.5 0 2" stroke="#5b7a5e" stroke-width="1" stroke-linecap="round" fill="none"/>
+    </svg>
+    宠物西湖点
+  </div>
+  <ul id="nav-menu">
+    <li><a href="#about">关于</a></li><li><a href="#features">设施</a></li><li><a href="#gallery">影像</a></li><li><a href="#testimonials">口碑</a></li><li><a href="#location">位置</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="document.getElementById('nav-menu').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <svg class="wave1" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="#5b7a5e" opacity=".08"><path d="M0,40 C200,10 400,80 600,40 C800,0 1000,60 1200,30 L1200,100 L0,100 Z"/></svg>
+    <svg class="wave2" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="#5b7a5e" opacity=".06"><path d="M0,30 C300,70 600,0 900,40 C1050,60 1150,20 1200,30 L1200,80 L0,80 Z"/></svg>
+    <svg class="cloud1" width="140" height="60" viewBox="0 0 140 60" fill="#fff" opacity=".5"><ellipse cx="50" cy="40" rx="40" ry="18"/><ellipse cx="80" cy="30" rx="35" ry="22"/><ellipse cx="110" cy="38" rx="30" ry="16"/></svg>
+    <svg class="cloud2" width="100" height="45" viewBox="0 0 100 45" fill="#fff" opacity=".4"><ellipse cx="35" cy="30" rx="30" ry="13"/><ellipse cx="60" cy="22" rx="28" ry="17"/><ellipse cx="80" cy="30" rx="22" ry="12"/></svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🐾 西湖宠物友好地标</div>
+    <h1>带上毛孩子，<br>去<span>西湖边</span>撒欢</h1>
+    <p>一处藏在西湖山水间的宠物友好空间——有草坪、有湖景、有小伙伴，让每一次散步都成为毛孩子的节日。</p>
+    <div class="hero-actions">
+      <a href="#location" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> 查看位置</a>
+      <a href="#about" class="btn btn-outline">了解更多</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">向下探索<div class="arrow"></div></div>
+</section>
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="card"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="14" fill="#d4e6cf"/><ellipse cx="24" cy="30" rx="10" ry="6" fill="#b8d4bb"/><circle cx="18" cy="24" r="2" fill="#2d2a24"/><circle cx="30" cy="24" r="2" fill="#2d2a24"/><ellipse cx="24" cy="26" rx="4" ry="2" fill="#5b7a5e"/><path d="M20 18c-1-3-1-6 4-7" stroke="#5b7a5e" stroke-width="1.5" stroke-linecap="round"/><path d="M28 18c1-3 1-6-4-7" stroke="#5b7a5e" stroke-width="1.5" stroke-linecap="round"/></svg><h4>1,200+ ㎡</h4><p>宠物专属草坪</p></div>
+        <div class="card"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="16" width="32" height="24" rx="6" fill="#d4e6cf"/><path d="M8 30c0-4 6-6 16-6s16 2 16 6" stroke="#5b7a5e" stroke-width="1.2" fill="none"/><circle cx="16" cy="26" r="2" fill="#5b7a5e"/><circle cx="32" cy="26" r="2" fill="#5b7a5e"/><path d="M14 22l-3-6" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round"/><path d="M34 22l3-6" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round"/></svg><h4>户外水吧</h4><p>宠物饮水站</p></div>
+        <div class="card card-lg"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 10c-7 0-13 5-13 12 0 7 5 12 13 18 8-6 13-11 13-18 0-7-6-12-13-12z" stroke="#5b7a5e" stroke-width="1.5" fill="#d4e6cf"/><path d="M20 16l-4 5 4 5" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M28 16l4 5-4 5" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="18" cy="21" r="1" fill="#5b7a5e"/><circle cx="30" cy="21" r="1" fill="#5b7a5e"/></svg><h4>西湖景观步道</h4><p>与宠物共享湖光山色</p></div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">关于 宠物西湖点</div>
+        <h3>一个为宠物和主人<br>共同设计的湖畔空间</h3>
+        <p>宠物西湖点位于杭州西湖杨公堤西侧，是一个全新开放的宠物友好公共空间。这里既有开阔的草坪让毛孩子自由奔跑，也有滨水步道让你在湖风中散步。</p>
+        <p>我们倡导 "牵好绳子、拾净便便、共享美景" 的文明养宠理念，希望能为杭州的宠物家庭提供一个真正安心、舒适的好去处。</p>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">15+</div><div class="stat-label">宠物友好设施</div></div>
+          <div class="stat"><div class="stat-num">1,200</div><div class="stat-label">㎡ 开放草坪</div></div>
+          <div class="stat"><div class="stat-num">24h</div><div class="stat-label">公共开放区域</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="container" style="text-align:center;">
+    <div class="section-label">设施与服务</div>
+    <h2 class="section-title">毛孩子和主人都满意</h2>
+    <p class="section-desc" style="margin:0 auto 3rem;">从撒欢到小憩，我们想好了每一个细节。</p>
+  </div>
+  <div class="container features-grid">
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="16" width="32" height="20" rx="4" fill="#d4e6cf"/><path d="M4 26c0-3 6-5 16-5s16 2 16 5" stroke="#5b7a5e" stroke-width="1.2" fill="none"/><circle cx="12" cy="22" r="2" fill="#5b7a5e"/><circle cx="28" cy="22" r="2" fill="#5b7a5e"/></svg></div>
+      <h4>宠物饮水站</h4>
+      <p>多处低位饮水器，方便各类体型的宠物随时补充水分。配有可调节水嘴，温热水可选。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="22" rx="6" fill="#d4e6cf"/><rect x="12" y="6" width="4" height="8" rx="2" fill="#b8d4bb"/><rect x="24" y="6" width="4" height="8" rx="2" fill="#b8d4bb"/><circle cx="14" cy="20" r="1.5" fill="#5b7a5e"/><circle cx="26" cy="20" r="1.5" fill="#5b7a5e"/><path d="M17 26c1.5 1.5 4.5 1.5 6 0" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg></div>
+      <h4>宠物卫生间</h4>
+      <p>专用沙池区域，备有拾便袋和消毒喷剂，方便主人快速清理，保持环境整洁。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="28" r="10" fill="#d4e6cf"/><path d="M12 28c0-4 4-8 8-8s8 4 8 8" stroke="#5b7a5e" stroke-width="1.2" fill="none"/><path d="M16 14c-2-4-1-7 4-8" stroke="#5b7a5e" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M24 14c2-4 1-7-4-8" stroke="#5b7a5e" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="15" cy="25" r="1.5" fill="#2d2a24"/><circle cx="25" cy="25" r="1.5" fill="#2d2a24"/><path d="M17 30c1.5 1.5 4.5 1.5 6 0" stroke="#2d2a24" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg></div>
+      <h4>围栏草坪区</h4>
+      <p>专门的围栏活动区，让不放心松绳的毛孩子也能尽情撒欢，主人安心聊天。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 8c3 0 6 2 6 6 0 3-2 5-6 9-4-4-6-6-6-9 0-4 3-6 6-6z" fill="#d4e6cf" stroke="#5b7a5e" stroke-width="1.2"/><path d="M12 18l4 6" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round"/><path d="M28 18l-4 6" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h4>户外休闲座区</h4>
+      <p>遮阳帐篷和木质长椅散布在树荫下，主人可边喝咖啡边看着毛孩子在草地上打滚。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="6" y="14" width="28" height="18" rx="4" fill="#d4e6cf"/><path d="M10 20l5 3 5-4 5 3 5-2" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="12" cy="18" r="1.5" fill="#5b7a5e"/><circle cx="28" cy="18" r="1.5" fill="#5b7a5e"/><path d="M14 12v-4" stroke="#5b7a5e" stroke-width="1.2"/><path d="M26 12v-4" stroke="#5b7a5e" stroke-width="1.2"/></svg></div>
+      <h4>宠物游乐器材</h4>
+      <p>跳圈、隧道、矮桥等小型敏捷器材，满足精力旺盛的毛孩子释放活力。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="6" y="12" width="28" height="20" rx="6" fill="#d4e6cf"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#b8d4bb"/><circle cx="14" cy="21" r="1.5" fill="#5b7a5e"/><circle cx="26" cy="21" r="1.5" fill="#5b7a5e"/><path d="M16 26c2 1.5 6 1.5 8 0" stroke="#5b7a5e" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M12 17l-4 2" stroke="#5b7a5e" stroke-width="1.2"/><path d="M28 17l4 2" stroke="#5b7a5e" stroke-width="1.2"/></svg></div>
+      <h4>宠物社交角</h4>
+      <p>温和性格宠物专属交流区，适合社牛小狗和慢热小猫，每周还有宠物主分享会。</p>
+    </div>
+  </div>
+</section>
+<section id="gallery">
+  <div class="container" style="text-align:center;">
+    <div class="section-label">影像记录</div>
+    <h2 class="section-title">西湖边的欢乐时光</h2>
+    <p class="section-desc" style="margin:0 auto 3rem;">每一天，都有毛孩子在湖边留下快乐的脚印。</p>
+  </div>
+  <div class="container gallery-grid">
+    <div class="gallery-item">
+      <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><rect width="600" height="450" fill="#d4e6cf"/><circle cx="300" cy="250" r="180" fill="#eaf3e6"/><ellipse cx="300" cy="310" rx="280" ry="60" fill="#b5d1c0" opacity=".6"/><ellipse cx="300" cy="320" rx="220" ry="30" fill="#9fc0ab" opacity=".5"/><circle cx="480" cy="80" r="40" fill="#f5d79a" opacity=".6"/><ellipse cx="200" cy="180" rx="12" ry="8" fill="#b2805c"/><circle cx="188" cy="172" r="8" fill="#b2805c"/><ellipse cx="176" cy="176" rx="5" ry="4" fill="#2d2a24"/><circle cx="184" cy="170" r="1.5" fill="#2d2a24"/><ellipse cx="340" cy="160" rx="10" ry="6" fill="#a09080"/><circle cx="330" cy="153" r="7" fill="#a09080"/><circle cx="326" cy="151" r="1.2" fill="#2d2a24"/><circle cx="80" cy="120" r="50" fill="#8cb893" opacity=".7"/><circle cx="130" cy="100" r="45" fill="#7dae87" opacity=".6"/><rect x="76" y="120" width="8" height="30" fill="#6b655b" opacity=".4"/><rect x="126" y="100" width="8" height="30" fill="#6b655b" opacity=".4"/><circle cx="500" cy="140" r="40" fill="#8cb893" opacity=".7"/><rect x="496" y="140" width="8" height="25" fill="#6b655b" opacity=".4"/><path d="M0 420 Q 100 400 200 415 T 400 410 T 600 420" stroke="#7dae87" stroke-width="2" fill="none" opacity=".5"/></svg>
+      <div class="overlay">在草坪上自由奔跑</div>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><rect width="300" height="225" fill="#eaf3e6"/><circle cx="150" cy="140" r="120" fill="#f5efe0"/><circle cx="140" cy="100" r="10" fill="#d9cfbf"/><ellipse cx="140" cy="118" rx="8" ry="12" fill="#b8a88a"/><ellipse cx="170" cy="108" rx="7" ry="5" fill="#c4a87c"/><circle cx="184" cy="100" r="6" fill="#c4a87c"/><circle cx="188" cy="98" r="1" fill="#2d2a24"/><path d="M150 105 Q 165 100 180 102" stroke="#8a847a" stroke-width="1" fill="none"/><circle cx="100" cy="100" r="30" fill="#fff" opacity=".15"/></svg>
+      <div class="overlay">主人与宠物的陪伴</div>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><rect width="300" height="225" fill="#f5efe0"/><ellipse cx="150" cy="160" rx="130" ry="50" fill="#d4e6cf" opacity=".5"/><circle cx="100" cy="130" r="50" fill="#8cb893" opacity=".3"/><circle cx="200" cy="120" r="45" fill="#7dae87" opacity=".3"/><circle cx="150" cy="140" r="9" fill="#d4a878"/><ellipse cx="150" cy="150" rx="12" ry="8" fill="#d4a878"/><polygon points="142,132 138,124 146,132" fill="#d4a878"/><polygon points="158,132 162,124 154,132" fill="#d4a878"/><circle cx="146" cy="139" r="1.2" fill="#2d2a24"/><circle cx="154" cy="139" r="1.2" fill="#2d2a24"/><path d="M148 143 Q150 145 152 143" stroke="#2d2a24" stroke-width=".8" fill="none"/><ellipse cx="170" cy="165" rx="8" ry="3" fill="#9fc0ab" stroke="#8a847a" stroke-width=".8"/></svg>
+      <div class="overlay">猫咪也来晒太阳</div>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><rect width="300" height="225" fill="#e0efe0"/><circle cx="150" cy="130" r="100" fill="#f5efe0" opacity=".6"/><circle cx="240" cy="60" r="30" fill="#f5cba0" opacity=".5"/><ellipse cx="120" cy="150" rx="8" ry="5" fill="#b2805c"/><circle cx="112" cy="144" r="6" fill="#b2805c"/><ellipse cx="160" cy="148" rx="8" ry="5" fill="#908070"/><circle cx="152" cy="142" r="6" fill="#908070"/><circle cx="108" cy="143" r="1" fill="#2d2a24"/><circle cx="148" cy="141" r="1" fill="#2d2a24"/><path d="M120 150 Q140 155 152 148" stroke="#8a847a" stroke-width=".8" fill="none"/><path d="M0 210 Q 150 195 300 210" stroke="#7dae87" stroke-width="1.5" fill="none" opacity=".4"/></svg>
+      <div class="overlay">黄昏时分的嬉戏</div>
+    </div>
+  </div>
+</section>
+<section id="testimonials">
+  <div class="container" style="text-align:center;">
+    <div class="section-label">口碑推荐</div>
+    <h2 class="section-title">养宠人的真实声音</h2>
+    <p class="section-desc" style="margin:0 auto 3rem;">来看看来过这里的宠物主人们怎么说。</p>
+  </div>
+  <div class="container testimonials-grid">
+    <div class="testimonial-card"><div class="quote">"</div><p>第一次带我家柯基去西湖边能放心松绳的地方。草坪很大很干净，还有专门的水碗，真的太贴心了。</p><div class="author"><div class="avatar">L</div><div><div class="name">林女士</div><div class="detail">柯基「年糕」的主人</div></div></div></div>
+    <div class="testimonial-card"><div class="quote">"</div><p>周末带猫来晒了太阳，本以为它会紧张，结果在围栏区待了一下午都不想走。遇到很多友好的铲屎官，氛围特别好。</p><div class="author"><div class="avatar">W</div><div><div class="name">王先生</div><div class="detail">布偶猫「团子」的主人</div></div></div></div>
+    <div class="testimonial-card"><div class="quote">"</div><p>从滨江开车过来也就二十分钟。孩子高兴，毛孩子更高兴。西湖边能有这样一个地方真的太好了。</p><div class="author"><div class="avatar">C</div><div><div class="name">陈女士</div><div class="detail">边牧「豆豆」的主人</div></div></div></div>
+  </div>
+</section>
+<section id="location">
+  <div class="container">
+    <div class="location-card">
+      <div class="section-label">找到我们</div>
+      <h3>杭州市西湖区 · 杨公堤西侧</h3>
+      <p>宠物西湖点位于杨公堤西侧草坪区域，靠近郭庄入口，公交直达、停车方便。</p>
+      <div class="map-placeholder"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 6C16.5 6 10.5 12 10.5 19.5c0 10.5 13.5 22.5 13.5 22.5s13.5-12 13.5-22.5C37.5 12 31.5 6 24 6z" fill="#d4e6cf" stroke="#5b7a5e" stroke-width="1.5"/><circle cx="24" cy="19" r="5" fill="#fff" stroke="#5b7a5e" stroke-width="1.2"/></svg><span style="margin-left:10px;">地图加载中 · 请在地图应用中搜索 "宠物西湖点"</span></div>
+      <div class="info-row">
+        <div class="info-item"><div class="label">开放时间</div><div class="value">06:00 – 22:00</div></div>
+        <div class="info-item"><div class="label">交通指引</div><div class="value">公交 52路 / 197路 至郭庄站</div></div>
+        <div class="info-item"><div class="label">停车信息</div><div class="value">杨公堤停车场 · 宠物友好车位</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="links"><a href="#about">关于我们</a><a href="#features">设施服务</a><a href="#gallery">影像记录</a><a href="#testimonials">口碑推荐</a><a href="#location">联系我们</a></div>
+  <p>© 2026 宠物西湖点 · 杭州西湖风景名胜区 · 宠物友好公共空间</p>
+</footer>
+<script>
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;document.querySelector(id)?.scrollIntoView({behavior:'smooth'});document.getElementById('nav-menu')?.classList.remove('open')})})
+</script>
+</body>
+</html>
